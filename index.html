@@ -1,0 +1,777 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Gift For You ❤️</title>
+
+<style>
+
+.love-envelope {
+    width: 230px;
+    height: 145px;
+    background: #ff9fbd;
+    margin: 30px auto;
+    position: relative;
+    cursor: pointer;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px #0004;
+    overflow: visible;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 115px solid transparent;
+    border-right: 115px solid transparent;
+    border-top: 85px solid #ff5e91;
+    transform-origin: top;
+    transition: transform 0.8s;
+    z-index: 3;
+}
+
+.envelope-letter {
+    position: absolute;
+    background: #fff0f5;
+    color: #8d244e;
+    width: 205px;
+    height: 120px;
+    left: 12px;
+    top: 12px;
+    padding: 15px;
+    border-radius: 5px;
+    font-size: 13px;
+    line-height: 1.6;
+    transition: transform 1s;
+    z-index: 1;
+    overflow: auto;
+}
+
+.love-envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.love-envelope.open .envelope-letter {
+    transform: translateY(-105px);
+    z-index: 4;
+}
+
+.envelope-heart {
+    position: absolute;
+    top: 48px;
+    left: 95px;
+    font-size: 35px;
+    z-index: 2;
+}
+
+    .forever {
+    font-size: 25px;
+    color: #ffcada;
+    font-weight: bold;
+    margin: 20px 0;
+    animation: romantic 2s ease-in-out infinite alternate;
+    text-shadow: 0 0 15px #ff5c98;
+}
+
+@keyframes romantic {
+    from {
+        opacity: 0.5;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #2b0719, #751b40, #bd5577);
+    color: white;
+    font-family: 'Georgia', serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+h1 {
+    font-size: 32px;
+    color: #ffe0eb;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #ffd0df;
+    margin-bottom: 35px;
+    font-size: 17px;
+}
+
+.gift {
+    width: 170px;
+    height: 145px;
+    position: relative;
+    cursor: pointer;
+    margin: 35px auto;
+    transition: 0.5s;
+}
+
+.gift-box {
+    width: 170px;
+    height: 110px;
+    background: #e83e75;
+    position: absolute;
+    bottom: 0;
+    border-radius: 5px;
+    box-shadow: 0 10px 30px #0005;
+}
+
+.gift-box::before {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 100%;
+    background: #ffd4e2;
+    left: 72px;
+}
+
+.lid {
+    width: 190px;
+    height: 35px;
+    background: #ff7ca7;
+    position: absolute;
+    top: 0;
+    left: -10px;
+    border-radius: 6px;
+    transition: 0.8s;
+    z-index: 2;
+}
+
+.lid::after {
+    content: "🎀";
+    position: absolute;
+    font-size: 35px;
+    top: -29px;
+    left: 75px;
+}
+
+.gift.open .lid {
+    transform: translateY(-100px) rotate(-15deg);
+}
+
+.gift.open {
+    transform: translateY(20px);
+}
+
+.click {
+    color: #ffd9e5;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: 0.5; }
+}
+
+.hidden {
+    display: none;
+}
+
+.message {
+    max-width: 450px;
+    background: #ffffff18;
+    border: 1px solid #ffffff40;
+    border-radius: 20px;
+    padding: 30px 22px;
+    margin-top: 30px;
+    animation: appear 1.5s;
+    backdrop-filter: blur(10px);
+}
+
+.message h2 {
+    color: #ffd1e1;
+    margin-bottom: 20px;
+}
+
+.message p {
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.heart {
+    font-size: 45px;
+    margin: 15px;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.3); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.envelope {
+    font-size: 65px;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0.2;
+    }
+}
+
+.secret {
+    display: none;
+    margin-top: 20px;
+    color: #ffe1eb;
+    line-height: 1.8;
+}
+
+footer {
+    margin-top: 30px;
+    color: #ffc3d6;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1><h1>For My Beautiful ISRAA ❤️</h1>
+<p class="subtitle">
+    To my wife, my love, my everything.
+    This little surprise is only for you 💍
+</p></h1>
+
+<p class="subtitle">
+A little surprise made just for you...
+</p>
+
+<div class="gift" id="gift" onclick="openGift()">
+    <div class="lid"></div>
+    <div class="gift-box"></div>
+</div>
+
+<p class="click" id="hint">Click the gift to open it 🎁</p>
+
+<div class="message hidden" id="message">
+<div class="forever">
+    ISRAA, YOU ARE MY FOREVER ❤️
+
+<h3 style="color:#ffd1e1; margin-top:25px;">
+A Secret Letter For You 💌
+</h3>
+
+<div class="love-envelope" onclick="this.classList.toggle('open')">
+    <div class="envelope-letter">
+        <b>My dearest ISRAA ❤️</b>
+        <br>
+        You are my happiness, my peace,
+        and my favorite part of every day.
+        <br>
+        I love you forever. ❤️
+    </div>
+
+    <div class="envelope-flap"></div>
+    <div class="envelope-heart">❤️</div>
+</div>
+
+<p style="color:#ffd1e1;font-size:13px;">
+    Touch the envelope to open your letter 💕
+</p>
+
+</div> 
+
+    <div class="heart">❤️</div>
+
+    <h2>Merry Christmas & Happy New Year 2027</h2>
+
+    <p>
+        I wanted to make something special for you.
+        <br><br>
+        May your days be filled with happiness,
+        your heart with love,
+        and your life with beautiful moments.
+        <br><br>
+        You deserve all the beautiful things
+        this world has to offer.
+    </p>
+
+    <div class="envelope" onclick="openSecret()">
+        💌
+    </div>
+
+    <p>One last little surprise...</p>
+
+    <div class="secret" id="secret">
+        You are a beautiful part of this world.
+        Never stop smiling, never stop dreaming.
+        <br><br>
+        Sending you lots of love ❤️
+        <br><br>
+        With love, Someone who cares about you.
+    </div>
+
+</div>
+
+
+<footer>
+    Made with all my love ❤️
+    <br>
+    Created by Djaoued
+    <br>
+    Especially for ISRAA 💍
+    <br>
+    Christmas 2026 | Happy New Year 2027
+</footer>
+
+
+</div>
+
+<style>
+/* OUR LITTLE WORLD */
+.memories {
+  padding: 55px 18px;
+  text-align: center;
+  background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+  color: #8b2948;
+}
+
+.memories h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.memories .subtitle {
+  margin-bottom: 35px;
+  font-style: italic;
+}
+
+.memory-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 28px;
+  max-width: 850px;
+  margin: auto;
+}
+
+.polaroid {
+  background: white;
+  padding: 12px 12px 22px;
+  box-shadow: 0 7px 22px #b85b7933;
+  border-radius: 4px;
+  transform: rotate(-2deg);
+  transition: 0.4s;
+}
+
+.polaroid:nth-child(2) {
+  transform: rotate(2deg);
+}
+
+.polaroid:nth-child(3) {
+  transform: rotate(-1deg);
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) translateY(-8px);
+}
+
+.polaroid img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.polaroid p {
+  margin: 15px 0 0;
+  font-size: 17px;
+  font-family: Georgia, serif;
+}
+
+.memory-note {
+  margin-top: 35px;
+  font-size: 19px;
+  font-style: italic;
+}
+</style>
+
+<section class="memories">
+  <h2>OUR LITTLE WORLD ❤️</h2>
+
+  <p class="subtitle">
+    Every picture tells a story, and every story is about us.
+  </p>
+
+  <div class="memory-gallery">
+
+    <div class="polaroid">
+      <a href="#" onclick="openMemory(event, 'photo1.jpeg.JPG')">
+        <img src="photo1.jpeg.JPG" alt="Our memory 1">
+      </a>
+      <p>My favorite person ❤️</p>
+    </div>
+
+    <div class="polaroid">
+     <a href="#" onclick="openMemory(event, 'photo2.jpeg.JPG')">
+        <img src="photo2.jpeg.JPG" alt="Our memory 2">
+      </a>
+      <p>I want to hold your hand forever 💍</p>
+    </div>
+
+    <div class="polaroid">
+     <a href="#" onclick="openMemory(event, 'photo3.jpeg.JPG')">
+        <img src="photo3.jpeg.JPG" alt="Our memory 3">
+      </a>
+      <p>My beautiful memories with you 💗</p>
+    </div>
+
+  </div>
+
+  <p class="memory-note">
+    You are my favorite chapter. Forever yours, DJAWED ❤️
+  </p>
+</section>
+
+<style>
+.memory-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,0.92);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.memory-lightbox.active {
+  display: flex;
+}
+
+.memory-lightbox img {
+  max-width: 95%;
+  max-height: 80vh;
+  object-fit: contain;
+  border: 6px solid white;
+  border-radius: 8px;
+  animation: memoryZoom 0.35s ease;
+}
+
+.memory-close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  color: white;
+  font-size: 38px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+@keyframes memoryZoom {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+</style>
+
+<div class="memory-lightbox" id="memoryLightbox"
+     onclick="closeMemory()">
+
+  <button class="memory-close"
+          onclick="closeMemory()">×</button>
+
+  <img id="memoryLargeImage" src=""
+       alt="Our memory"
+       onclick="event.stopPropagation()">
+
+</div>
+
+<style>
+.love-letters {
+  text-align: center;
+  padding: 55px 15px;
+  background: linear-gradient(135deg,#fff0f5,#ffe0eb);
+  color: #963c5c;
+}
+
+.love-letters h2 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.letter-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 20px;
+  max-width: 750px;
+  margin: 35px auto;
+}
+
+.love-envelope {
+  background: white;
+  border: 1px solid #ffd0df;
+  border-radius: 15px;
+  padding: 25px 12px;
+  cursor: pointer;
+  box-shadow: 0 5px 18px #b85b7925;
+  transition: 0.3s;
+  color: #a33d60;
+}
+
+.love-envelope:hover {
+  transform: translateY(-8px);
+}
+
+.envelope-icon {
+  font-size: 55px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.love-envelope h3 {
+  font-size: 17px;
+}
+
+.letter-message {
+  display: none;
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  max-width: 600px;
+  margin: 15px auto;
+  color: #963c5c;
+  line-height: 1.9;
+  box-shadow: 0 5px 20px #b85b7925;
+  animation: letterAppear 0.5s ease;
+}
+
+.letter-message.show {
+  display: block;
+}
+
+@keyframes letterAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+
+<section class="love-letters">
+  <h2>OPEN MY LOVE LETTERS 💌</h2>
+
+  <p>Three little letters, written with all my heart.</p>
+
+  <div class="letter-container">
+
+    <button class="love-envelope"
+      onclick="openLoveLetter(1)">
+      <span class="envelope-icon">💌</span>
+      <h3>Why I Love You</h3>
+      <p>Open me ❤️</p>
+    </button>
+
+    <button class="love-envelope"
+      onclick="openLoveLetter(2)">
+      <span class="envelope-icon">💌</span>
+      <h3>My Promise</h3>
+      <p>Open me 💍</p>
+    </button>
+
+    <button class="love-envelope"
+      onclick="openLoveLetter(3)">
+      <span class="envelope-icon">💌</span>
+      <h3>Our Future</h3>
+      <p>Open me 🥹</p>
+    </button>
+
+  </div>
+
+  <div id="letter1" class="letter-message">
+    <h3>Why I Love You ❤️</h3>
+    <p>
+      ISRAA, you are one of the most beautiful
+      things that ever happened to me.
+      Your smile makes my days brighter,
+      and your presence makes my world better.
+      I love you more than words can explain.
+    </p>
+    <strong>Forever yours, DJAWED ❤️</strong>
+  </div>
+
+  <div id="letter2" class="letter-message">
+    <h3>My Promise to You 💍</h3>
+    <p>
+      I promise to keep choosing you,
+      to stand beside you,
+      to support your dreams,
+      and to remind you every day
+      how special you are to me.
+    </p>
+    <strong>Always and forever ❤️</strong>
+  </div>
+
+  <div id="letter3" class="letter-message">
+    <h3>Our Future 🥹</h3>
+    <p>
+      I don't know everything about tomorrow,
+      but I know one thing:
+      I want more memories with you,
+      more smiles, more adventures,
+      and a beautiful future together.
+    </p>
+    <strong>ISRAA MY WIFE ❤️</strong>
+  </div>
+
+</section>
+
+<script>
+
+function openGift() {
+    const gift = document.getElementById("gift");
+
+    if (gift.classList.contains("open")) return;
+
+    gift.classList.add("open");
+
+    document.getElementById("hint").style.display = "none";
+
+    setTimeout(() => {
+        document.getElementById("message")
+        .classList.remove("hidden");
+
+        hearts();
+    }, 800);
+}
+
+function openSecret() {
+    const secret = document.getElementById("secret");
+
+    secret.style.display =
+        secret.style.display === "block" ? "none" : "block";
+}
+
+function hearts() {
+    for (let i = 0; i < 25; i++) {
+        let heart = document.createElement("div");
+
+        heart.innerHTML = "❤️";
+        heart.style.position = "fixed";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "100vh";
+        heart.style.fontSize = "20px";
+        heart.style.pointerEvents = "none";
+        heart.style.transition = "transform 4s, opacity 4s";
+        heart.style.zIndex = "10";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.style.transform =
+                `translateY(-110vh) rotate(${Math.random()*360}deg)`;
+            heart.style.opacity = "0";
+        }, 100);
+
+        setTimeout(() => heart.remove(), 4200);
+    }
+}
+
+// Snow effect
+for (let i = 0; i < 45; i++) {
+    let snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.animationDuration = (4 + Math.random() * 7) + "s";
+    snow.style.animationDelay = Math.random() * 5 + "s";
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+
+    document.body.appendChild(snow);
+}
+
+function openMemory(event, image) {
+  event.preventDefault();
+
+  const box = document.getElementById("memoryLightbox");
+  const photo = document.getElementById("memoryLargeImage");
+
+  photo.src = image;
+  box.classList.add("active");
+}
+
+function closeMemory() {
+  document.getElementById("memoryLightbox")
+    .classList.remove("active");
+}
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeMemory();
+  }
+});
+
+function openLoveLetter(number) {
+
+  document.querySelectorAll(".letter-message")
+    .forEach(letter => {
+      letter.classList.remove("show");
+    });
+
+  const selected = document.getElementById("letter" + number);
+
+  selected.classList.add("show");
+
+  selected.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+</script>
+
+</body>
+</html>
